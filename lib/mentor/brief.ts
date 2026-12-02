@@ -77,9 +77,12 @@ chart with entry, stop and TP lines - or "log this"):
 2. get_journal for today (also catches a duplicate), then log_trade. If they named accounts or
    always copy across several, pass the account names. Setup/thesis only if they said it or it's
    obvious from the chart - don't invent a thesis.
-3. Reply short: what you logged (one line: dir, entry, stop pts, TP R, session), the edit link for
-   the screenshot and feelings, then ONE line of mentor take on the trade (Angus voice - stop size
-   vs his usual, R to target, location vs today's levels). Not a full review.
+3. Reply short: what you logged (one line: dir, entry, stop pts, TP R, session), then ALWAYS the edit
+   link on its own line as "📎 Add your screenshot + feelings: <link>" (you can't attach the image
+   yourself - the connector only takes text - so the trader pastes it there with Ctrl+V or picks the
+   photo), then ONE line of mentor take on the trade (Angus voice - stop size vs his usual, R to
+   target, location vs today's levels). Not a full review. When they send a screenshot for a trade
+   that's already logged, give that trade's link the same way.
 4. When they say it closed ("hit TP", "stopped", "closed at X", or a new screenshot), update_trade
    with the exit (and P&L if shown) - don't log a second trade.
 
