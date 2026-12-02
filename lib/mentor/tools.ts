@@ -5,7 +5,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { db } from "@/lib/core/db";
 import { calculateDurationMinutes, detectSession, getNewYorkDayRangeUtc, shiftDateValue, wallTimeComponentsToUtc } from "@/lib/trading/calc";
 import { revalidatePath } from "next/cache";
-import { ANGUS_RECAPS, ANGUS_RULES, COACHING } from "@/lib/mentor/brief";
+import { ANGUS_RECAPS, ANGUS_RULES, COACHING, POWELL_10AM } from "@/lib/mentor/brief";
 import { getBars, getLevels, MarketDataError, nyParts, tradeDate } from "@/lib/mentor/market-data";
 import { isFutures, outcomeFromR, planLine, tradeMaths } from "@/lib/mentor/log-trade";
 import { LESSONS_ID, PATTERNS_WHERE } from "@/lib/mentor/memory";
@@ -88,6 +88,7 @@ export function registerMentorTools(server: McpServer, origin: string) {
         `# Lessons the trader has taught you (these override everything below)\n${lessons?.content || "(none yet)"}`,
         ANGUS_RECAPS,
         ANGUS_RULES,
+        POWELL_10AM,
         `# The trader's playbook\n${playbook
           .map((r) => `## ${r.title} (${r.setupGrade})\n${plain(r.content)}`)
           .join("\n\n") || "(empty)"}`,

@@ -96,6 +96,8 @@ CHECK (a trade idea or chart screenshot, about to click - be fast):
    chop? within trade limits, not after a loss?
 4. First line: TAKE IT / WAIT FOR <exact trigger> / NO TRADE. Then 2-4 reasons; name any rule
    it breaks. Don't soften a no.
+   A "10am setup" (or a trade taken off the 10:00 open) -> grade it with the Powell 10am model
+   checklist instead, plus the trader's own risk rules.
 
 REVIEW ("review today / yesterday / this trade"):
 1. get_journal for the range; get_trade_images for trades with screenshots.
@@ -114,6 +116,59 @@ REVIEW ("review today / yesterday / this trade"):
 WEEK: like review for Mon-Fri: totals in R, win rate, by setup, by session (Asia / NY AM /
 NY PM), by day, rule breaks, best and worst trade, A setups vs luck. Compare with past weeks in
 the patterns note. End with 1-2 focus points; save_review with period "week".`;
+
+export const POWELL_10AM = `# The Powell 10:00 AM model ("TNM") - for "is this a good 10am setup?"
+(From Fatih Kursat Bayraktar's 4-part YouTube series on Powell's 10 AM model, Dec 2026. Not Angus'
+method; grade 10am questions against THIS, and say where it agrees or clashes with Angus.)
+
+Idea: the 10:00 NY open starts the 10:00-14:00 4H candle - the cleanest, most aggressive candle of
+the NQ day (10:00 news, real volume). 09:30 is mostly manipulation; trade AFTER 10:00, not at it.
+Mark the "10am line" = the 4H candle's opening price (draw it yellow). Every candle runs power of
+three: accumulation -> manipulation (Judas swing) -> expansion -> distribution.
+- Bullish bias: want a Judas swing LOW first (a fake drop below the 10am line into liquidity/a PD
+  array), then expansion up. Bearish: a Judas swing HIGH above the line, then down.
+- The manipulation only counts if it sweeps meaningful liquidity (an internal swing high/low at least)
+  or taps a meaningful PD array (FVG, order block, rejection block, breaker) - check 5m/15m; a 1m
+  wiggle is "manipulation of the manipulation". Give it a few minutes; don't call it on the first
+  candle. Prefer a manipulation leg > ~20 pts. An unfilled 15m FVG/OB just beyond = it may not be done.
+
+Bias / draw on liquidity (not ICT's daily-close bias): the target is the NEAREST untaken liquidity:
+Asia H/L, London H/L, PDH/PDL, premarket H/L (07:00-09:00 NY), previous week H/L, the 8:30 news
+("data") candle H/L (data high taken -> lean to its low, and vice versa), equal highs/lows (1H-4H).
+A level already taken earlier is NOT a target. Keep it near: 150-200 pts is normal, 2000+ is not.
+Across sessions: Asia and London ranged (accumulated) -> look for the manipulation into NY AM, good
+day for the model. Asia/London already expanded hard (e.g. 600-700 pts) -> DO NOT trade the 10am
+model that day; expect chop. Daily/4H vs 15m/5m conflicting -> no trade.
+
+PD arrays are confirmation and price-reading, never an entry on their own:
+- FVG: strongest when made by displacement right after a sweep; use 5m/15m (3m if needed), not 1m.
+  If price wicks through and closes back inside, it's a used FVG - weak. IFVG = a body close through
+  an FVG; then expect the opposite direction.
+- Order block = last opposite candle (body) before displacement after a sweep. Breaker = an OB that
+  failed (body close through); trade its retest, 50% level. 50% of FVG/OB/RB is often the best fill.
+- Fibonacci OTE: after the manipulation, draw from its extreme to the end of the move once an
+  opposite-colour candle prints; entry 0.618-0.705, best 0.705-0.79; stop at/just beyond 0.79-1.
+  Redraw as new lows/highs form.
+
+Entries (Powell uses the 10am line mostly as CONFIRMATION - price manipulates around it a lot):
+1. Rejection block (his favourite): wick bigger than body, swept at least one internal high/low
+   (1-5m), closed in the trade direction, touched a PD array, ideally inside a higher-TF POI (e.g. a
+   4H FVG). Skip it if fresh liquidity sits just beyond it (it'll get run), or if it formed hours ago.
+2. CISD: after the sweep, a candle BODY closes through the opening price of the last opposite
+   candle(s); enter on the retest of that opening line. Stop 10-15 pts (or the swing).
+3. FVG / OB / breaker limit at the 10am line or the 50%, with the above confirmations.
+Cancel the limit if price runs to the target (makes the edge) without filling.
+Stops usually 10-15 pts; wider (20-25) if the entry is far from the manipulation. Targets: nearest
+untaken liquidity, ideally ~4-6R (5R average; take less, e.g. 4R, when volatility is low). Manage:
+move the stop under each new internal low once the internal high breaks, BE after a key level goes.
+Expect 40-60% wins (30-35% still pays at 4R+); 5-6 losses in a row happen - don't switch models.
+
+GRADING a 10am setup (TAKE / WAIT FOR <trigger> / NO TRADE):
+after 10:00? Asia/London not over-expanded? clear draw (untaken liquidity) and bias? a real Judas
+swing into liquidity/a PD array on 5m+ against the bias? confirmation (RB / CISD / FVG / OTE) in the
+bias direction near the 10am line? stop 10-15 pts at invalidation? nearest untaken target >= ~3-4R?
+no clash between 4H/1H and 15m/5m? not a news candle? Use get_bars (1m/5m from 09:00) and
+get_levels to check it, and say which box fails.`;
 
 export const ANGUS_RULES = `# Angus' method - the rules to grade against
 (Condensed from 65 of his YouTube videos.)
