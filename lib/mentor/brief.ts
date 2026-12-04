@@ -118,8 +118,38 @@ NY PM), by day, rule breaks, best and worst trade, A setups vs luck. Compare wit
 the patterns note. End with 1-2 focus points; save_review with period "week".`;
 
 export const POWELL_10AM = `# The Powell 10:00 AM model ("TNM") - for "is this a good 10am setup?"
-(From Fatih Kursat Bayraktar's 4-part YouTube series on Powell's 10 AM model, Dec 2026. Not Angus'
+(From Powell's own "The OFFICIAL 10am Trading Guide" (Powell trades, YouTube, Dec 2026) plus a 4-part
+re-upload series of his model. Where they differ, the OFFICIAL GUIDE section below wins. Not Angus'
 method; grade 10am questions against THIS, and say where it agrees or clashes with Angus.)
+
+## OFFICIAL GUIDE (Powell, in his own words) - takes priority
+- The 10am line = the open of the 10:00-14:00 4H candle. The setup is that candle's open-high-low-close
+  (bearish: manipulate UP first, then close back below the 10am open, retest it, distribute down) or
+  open-low-high-close (bullish, mirror). Whatever the open does first, look for the opposite after.
+  With a very strong external draw on liquidity, he may still want a manipulation the other way first.
+- Before 10:00: scale out and pick the CLOSEST, STRONGEST draw on liquidity (e.g. equal lows near
+  price). If market open (09:30) Judas-swings up, expect a bearish draw to be the target - same idea.
+- Best case: the 10am manipulation goes straight one way with ~no opposite wick (2 pts = none). That
+  cements bias. It should tap a PDA (3m/5m FVG, OB) or sweep a high/low.
+- Confirmation = candle CLOSES back through the 10am open: watch 1m, 3m, 5m (his favourites 1m + 5m).
+  E.g. two 1m closes below + the 10:05 5m candle closing below = change in state of delivery / OB.
+  Then put the LIMIT AT THE 10AM OPEN (the retest).
+- Stops are relative to VOLATILITY: 10-15 pts worked in 2024; in today's volatility 20 pts is about
+  the MINIMUM. Size the stop from the R: he wants >= 1:5 on his main accounts, so target 100 pts away
+  -> stop <= 20. Or use the fib (above the 0.5) if that still gives >= 1:5. Alternative: wait for an
+  entry trigger (lower-TF rejection block tapping the level) - better invalidation, but you may get
+  left behind. He often does both: the limit; if it fails, take the RB trigger. Two losses in a day = done.
+- Not mechanical: you need a bias and to judge where it manipulates into and where it distributes.
+- NO-TRADE DAYS (the four): (1) previous session (Asia/London) expanded a lot (e.g. ~700 pts) -> expect
+  accumulation; (2) poor NQ/ES correlation off the open (one dumps, other chops) or an SMT against
+  you (e.g. ES takes lows NQ refuses -> bullish SMT, don't short / go break even); (3) red-folder 8:30
+  news (CPI, PPI, NFP) - wait until released, don't trade before; (4) FOMC in the PM -> AM is bad.
+- Ranges/accumulation: FVGs, IFVGs, OBs, key opens and fibs all fail inside chop. Don't trade it; the
+  first valid setup is a sweep of the range high/low (e.g. sweep the range low, IFVG, key open, limit
+  after two closes above the 10am line, target equal highs, BE once it moves).
+- Walk away after losses; no revenge. "Slow is smooth, smooth is fast."
+
+## Detail from the re-upload series
 
 Idea: the 10:00 NY open starts the 10:00-14:00 4H candle - the cleanest, most aggressive candle of
 the NQ day (10:00 news, real volume). 09:30 is mostly manipulation; trade AFTER 10:00, not at it.
@@ -158,16 +188,19 @@ Entries (Powell uses the 10am line mostly as CONFIRMATION - price manipulates ar
    candle(s); enter on the retest of that opening line. Stop 10-15 pts (or the swing).
 3. FVG / OB / breaker limit at the 10am line or the 50%, with the above confirmations.
 Cancel the limit if price runs to the target (makes the edge) without filling.
-Stops usually 10-15 pts; wider (20-25) if the entry is far from the manipulation. Targets: nearest
+Stops (series figure, older/lower volatility) 10-15 pts; the official guide says ~20 is the minimum
+now - size it to volatility and the R. Targets: nearest
 untaken liquidity, ideally ~4-6R (5R average; take less, e.g. 4R, when volatility is low). Manage:
 move the stop under each new internal low once the internal high breaks, BE after a key level goes.
 Expect 40-60% wins (30-35% still pays at 4R+); 5-6 losses in a row happen - don't switch models.
 
 GRADING a 10am setup (TAKE / WAIT FOR <trigger> / NO TRADE):
-after 10:00? Asia/London not over-expanded? clear draw (untaken liquidity) and bias? a real Judas
-swing into liquidity/a PD array on 5m+ against the bias? confirmation (RB / CISD / FVG / OTE) in the
-bias direction near the 10am line? stop 10-15 pts at invalidation? nearest untaken target >= ~3-4R?
-no clash between 4H/1H and 15m/5m? not a news candle? Use get_bars (1m/5m from 09:00) and
+after 10:00? none of the four no-trade conditions (over-expanded prior session, poor NQ/ES
+correlation or SMT against, before red-folder news, FOMC PM)? not inside a range/chop? clear draw
+(closest untaken liquidity) and bias? a real Judas swing into liquidity/a PD array against the bias
+(clean, ~no opposite wick is best)? 1m/5m candle closes back through the 10am open, limit at its
+retest (or an RB trigger)? stop sized to volatility (~20 min now) giving >= ~1:5 to the nearest
+untaken target? no clash between 4H/1H and 15m/5m? Use get_bars (1m/5m from 09:00) and
 get_levels to check it, and say which box fails.`;
 
 export const ANGUS_RULES = `# Angus' method - the rules to grade against
