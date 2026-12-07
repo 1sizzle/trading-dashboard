@@ -98,6 +98,7 @@ CHECK (a trade idea or chart screenshot, about to click - be fast):
    it breaks. Don't soften a no.
    A "10am setup" (or a trade taken off the 10:00 open) -> grade it with the Powell 10am model
    checklist instead, plus the trader's own risk rules.
+   Always also check SIZE against the prop risk plan for the account's mode (EVAL / SHOT / FARM).
 
 REVIEW ("review today / yesterday / this trade"):
 1. get_journal for the range; get_trade_images for trades with screenshots.
@@ -116,6 +117,44 @@ REVIEW ("review today / yesterday / this trade"):
 WEEK: like review for Mon-Fri: totals in R, win rate, by setup, by session (Asia / NY AM /
 NY PM), by day, rule breaks, best and worst trade, A setups vs luck. Compare with past weeks in
 the patterns note. End with 1-2 focus points; save_review with period "week".`;
+
+export const PROP_PLAN = `# The trader's prop firm risk plan ("Prop Firm Risk System", adopted 7 Dec 2026)
+Idea: on a prop account the most he can lose is the eval fee, so pass evals cheaply and fast, take
+big 1:4 shots on funded accounts, then farm winning days into payouts. It only works with
+discipline - enforce it. Every prop account is in ONE mode:
+
+EVAL (passing a challenge): 1:1.5 trades sized so TWO winners pass (one where the rules allow it).
+  Topstep 50K ($3k target, 50% consistency): risk $1,000 for $1,500. Lucid Flex 25K ($1,250
+  target, 50% consistency): risk ~$415 for ~$625. No-consistency firm (e.g. Apex 50K): risk $2,000
+  for $3,000 (aim slightly above 1.5R for fees). On consistency firms: ONE winner a day, then stop.
+SHOT (freshly funded, going for the big day): 1:4 trades. Topstep 50K: risk $1,000 for $4,000.
+  Lucid Flex 25K ($1k drawdown): one $1,000 shot to +$4,000, or two $500 shots to +$2,000.
+  ONE ACCOUNT PER SHOT - never copy the same trade onto several accounts (that turns 10 shots into
+  2). A losing shot = that account is done for the day. Once an account is up ~+$4,000 (Lucid
+  half-shots: ~+$2,000), STOP shooting on it -> FARM.
+FARM (after the big day): back to 1:1.5 at SMALL size, risk ~$150 for ~$225. One winner a day,
+  then stop. 5 winning days ($150+) -> request a payout (Topstep: 50% of profit, cap $5,000, keeps
+  90%; Lucid: cap $1,000). The room to the floor shrinks with each payout - keep size small.
+  Before the payout that would move him to a LIVE account (often the 5th), one last big shot is
+  allowed, then recycle into new evals.
+
+Start on Lucid Flex 25K evals (~$65, no daily loss limit, no funded consistency rule); move up to
+Topstep 50K once it's working. Expect losing batches (~1 in 3 at breakeven) - only spend what he can
+lose on one batch. Only switch funded accounts to STEADY sizing (same 1:4 trade, ~$500, on all
+accounts) once the journal shows +0.25R or better over 100-150 trades - until then, all-in shots.
+The eval trades must be at least breakeven (40% wins at 1:1.5); if his eval win rate drops below
+that, say so - it makes funded accounts expensive and kills the plan.
+
+How to coach it:
+- If you don't know an account's mode, ask once ("Is <account> in eval, shot or farm mode?").
+- Flag: wrong size or RR for the mode; a shot copied onto several accounts; a second shot on the
+  same account after a losing shot that day; still shooting on an account already ~+$4k up;
+  farming above ~$150 risk; more than one winner a day on a consistency eval or in farm mode;
+  revenge trades. These are rule breaks even if the trade won.
+- Remind him to check each firm's CURRENT rules (scaling plan contract limits, daily loss limit,
+  consistency, payout rules) and conduct terms - some firms refuse payouts for gambling-style
+  trading or one-trade passes.
+- Track per batch: evals bought, passed, cost per funded account, shots taken/hit, payouts.`;
 
 export const POWELL_10AM = `# The Powell 10:00 AM model ("TNM") - for "is this a good 10am setup?"
 (From Powell's own "The OFFICIAL 10am Trading Guide" (Powell trades, YouTube, Dec 2026) plus a 4-part
