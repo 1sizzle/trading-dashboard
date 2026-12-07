@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Field } from "@/components/ui/Field";
+import { useLightbox } from "@/components/ui/ImageLightbox";
 
 // Takes just the screenshot rows (not the whole Trade) — a Server Component can't
 // pass a Trade prop into a Client Component as-is, since its Decimal fields
@@ -75,6 +76,10 @@ export function TradeScreenshotFields({
     return () => previewUrls.forEach((url) => URL.revokeObjectURL(url));
   }, [previewUrls]);
 
+  const savedUrls = (screenshots ?? []).map((s) => `${imageBaseUrl}/${s.id}`);
+  const { open: openPending, lightbox: pendingLightbox } = useLightbox(previewUrls);
+  const { open: openSaved, lightbox: savedLightbox } = useLightbox(savedUrls);
+
   return (
     <div className="col-span-2 space-y-3">
       <Field label="Chart screenshots" hint="TradingView screenshots — PNG/JPG, up to 8MB each. Or just paste (Ctrl+V) a copied chart screenshot anywhere on this page.">
@@ -93,12 +98,14 @@ export function TradeScreenshotFields({
         <div className="grid grid-cols-4 gap-3">
           {pendingFiles.map((file, index) => (
             <div key={index} className="relative space-y-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={previewUrls[index]}
-                alt=""
-                className="aspect-video w-full rounded-lg border border-violet-500/40 object-cover"
-              />
+              <button type="button" onClick={() => openPending(index)} className="block w-full cursor-zoom-in">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={previewUrls[index]}
+                  alt=""
+                  className="aspect-video w-full rounded-lg border border-violet-500/40 object-cover"
+                />
+              </button>
               <button
                 type="button"
                 onClick={() => removePending(index)}
@@ -114,14 +121,16 @@ export function TradeScreenshotFields({
 
       {screenshots && screenshots.length > 0 && (
         <div className="grid grid-cols-4 gap-3">
-          {screenshots.map((screenshot) => (
+          {screenshots.map((screenshot, i) => (
             <div key={screenshot.id} className="space-y-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`${imageBaseUrl}/${screenshot.id}`}
-                alt=""
-                className="aspect-video w-full rounded-lg border border-neutral-800 object-cover"
-              />
+              <button type="button" onClick={() => openSaved(i)} className="block w-full cursor-zoom-in">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`${imageBaseUrl}/${screenshot.id}`}
+                  alt=""
+                  className="aspect-video w-full rounded-lg border border-neutral-800 object-cover transition hover:border-neutral-500"
+                />
+              </button>
               <label className="flex items-center gap-1.5 text-xs text-neutral-400">
                 <input
                   type="checkbox"
@@ -135,6 +144,8 @@ export function TradeScreenshotFields({
           ))}
         </div>
       )}
+      {pendingLightbox}
+      {savedLightbox}
     </div>
   );
 }

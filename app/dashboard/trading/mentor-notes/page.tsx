@@ -1,4 +1,5 @@
 import { marked } from "marked";
+import { ScreenshotThumbs } from "@/components/ui/ImageLightbox";
 import { db } from "@/lib/core/db";
 import { Field, inputClass, primaryButtonClass, secondaryButtonClass } from "@/components/ui/Field";
 import { TradeScreenshotFields } from "@/components/trading/TradeScreenshotFields";
@@ -97,17 +98,7 @@ export default async function MentorNotesPage({
               </div>
               {n.note && <p className="whitespace-pre-wrap text-sm text-neutral-200">{n.note}</p>}
               {n.screenshots.length > 0 && (
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                  {n.screenshots.map((s) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      key={s.id}
-                      src={`/api/screenshots/mentor/${s.id}`}
-                      alt=""
-                      className="aspect-video w-full rounded-lg border border-neutral-800 object-cover"
-                    />
-                  ))}
-                </div>
+                <ScreenshotThumbs srcs={n.screenshots.map((s) => `/api/screenshots/mentor/${s.id}`)} />
               )}
 
               {n.analysis ? (

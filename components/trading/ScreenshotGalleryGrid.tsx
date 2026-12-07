@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { formatCurrency } from "@/lib/trading/calc";
+import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 export interface GalleryScreenshot {
   id: string;
@@ -18,6 +19,7 @@ export interface GalleryScreenshot {
 
 export function ScreenshotGalleryGrid({ screenshots }: { screenshots: GalleryScreenshot[] }) {
   const [selected, setSelected] = useState<GalleryScreenshot | null>(null);
+  const [zoomed, setZoomed] = useState(false);
 
   if (screenshots.length === 0) {
     return <p className="text-sm text-neutral-500">No screenshots match these filters.</p>;
@@ -57,14 +59,15 @@ export function ScreenshotGalleryGrid({ screenshots }: { screenshots: GalleryScr
           onClick={() => setSelected(null)}
         >
           <div
-            className="max-h-full max-w-3xl overflow-auto rounded-xl border border-neutral-800 bg-neutral-900"
+            className="max-h-full max-w-6xl overflow-auto rounded-xl border border-neutral-800 bg-neutral-900"
             onClick={(e) => e.stopPropagation()}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`/api/screenshots/${selected.id}`}
               alt=""
-              className="max-h-[70vh] w-full object-contain"
+              onClick={() => setZoomed(true)}
+              className="max-h-[75vh] w-full cursor-zoom-in object-contain"
             />
             <div className="flex flex-wrap items-center justify-between gap-4 p-4">
               <div>
@@ -98,6 +101,14 @@ export function ScreenshotGalleryGrid({ screenshots }: { screenshots: GalleryScr
             </div>
           </div>
         </div>
+      )}
+      {selected && zoomed && (
+        <ImageLightbox
+          srcs={[`/api/screenshots/${selected.id}`]}
+          index={0}
+          onIndexChange={() => {}}
+          onClose={() => setZoomed(false)}
+        />
       )}
     </>
   );

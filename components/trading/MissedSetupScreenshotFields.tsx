@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Field } from "@/components/ui/Field";
+import { useLightbox } from "@/components/ui/ImageLightbox";
 import type { MissedSetup, MissedSetupScreenshot } from "@/lib/generated/prisma/client";
 
 type MissedSetupWithScreenshots = MissedSetup & { screenshots: MissedSetupScreenshot[] };
@@ -67,6 +68,10 @@ export function MissedSetupScreenshotFields({ missedSetup }: { missedSetup?: Mis
     return () => previewUrls.forEach((url) => URL.revokeObjectURL(url));
   }, [previewUrls]);
 
+  const savedUrls = (missedSetup?.screenshots ?? []).map((s) => `/api/screenshots/missed/${s.id}`);
+  const { open: openPending, lightbox: pendingLightbox } = useLightbox(previewUrls);
+  const { open: openSaved, lightbox: savedLightbox } = useLightbox(savedUrls);
+
   return (
     <div className="col-span-2 space-y-3">
       <Field label="Chart screenshots" hint="TradingView screenshots — PNG/JPG, up to 8MB each. Or just paste (Ctrl+V) a copied chart screenshot anywhere on this page.">
@@ -85,12 +90,14 @@ export function MissedSetupScreenshotFields({ missedSetup }: { missedSetup?: Mis
         <div className="grid grid-cols-4 gap-3">
           {pendingFiles.map((file, index) => (
             <div key={index} className="relative space-y-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={previewUrls[index]}
-                alt=""
-                className="aspect-video w-full rounded-lg border border-violet-500/40 object-cover"
-              />
+              <button type="button" onClick={() => openPending(index)} className="block w-full cursor-zoom-in">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={previewUrls[index]}
+                  alt=""
+                  className="aspect-video w-full rounded-lg border border-violet-500/40 object-cover"
+                />
+              </button>
               <button
                 type="button"
                 onClick={() => removePending(index)}
@@ -106,14 +113,16 @@ export function MissedSetupScreenshotFields({ missedSetup }: { missedSetup?: Mis
 
       {missedSetup && missedSetup.screenshots.length > 0 && (
         <div className="grid grid-cols-4 gap-3">
-          {missedSetup.screenshots.map((screenshot) => (
+          {missedSetup.screenshots.map((screenshot, i) => (
             <div key={screenshot.id} className="space-y-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/api/screenshots/missed/${screenshot.id}`}
-                alt=""
-                className="aspect-video w-full rounded-lg border border-neutral-800 object-cover"
-              />
+              <button type="button" onClick={() => openSaved(i)} className="block w-full cursor-zoom-in">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/api/screenshots/missed/${screenshot.id}`}
+                  alt=""
+                  className="aspect-video w-full rounded-lg border border-neutral-800 object-cover transition hover:border-neutral-500"
+                />
+              </button>
               <label className="flex items-center gap-1.5 text-xs text-neutral-400">
                 <input
                   type="checkbox"
@@ -127,6 +136,8 @@ export function MissedSetupScreenshotFields({ missedSetup }: { missedSetup?: Mis
           ))}
         </div>
       )}
+      {pendingLightbox}
+      {savedLightbox}
     </div>
   );
 }
