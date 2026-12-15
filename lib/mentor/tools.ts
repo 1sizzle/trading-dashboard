@@ -9,6 +9,7 @@ import { ANGUS_RECAPS, ANGUS_RULES, COACHING, POWELL_10AM, PROP_PLAN } from "@/l
 import { getBars, getLevels, MarketDataError, nyParts, tradeDate } from "@/lib/mentor/market-data";
 import { isFutures, outcomeFromR, planLine, tradeMaths } from "@/lib/mentor/log-trade";
 import { LESSONS_ID, PATTERNS_WHERE } from "@/lib/mentor/memory";
+import { createUploadToken, UPLOAD_LINK_MINUTES } from "@/lib/mentor/upload-token";
 
 const DATE = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "YYYY-MM-DD");
 const TIME = z.string().regex(/^\d{2}:\d{2}$/, "HH:MM (New York)");
@@ -652,6 +653,33 @@ export function registerMentorTools(server: McpServer, origin: string) {
         resultR,
         pnl: num(updated.pnl),
         edit: editLink(a.id),
+      });
+    },
+  );
+
+  server.registerTool(
+    "screenshot_upload_link",
+    {
+      title: "Screenshot upload link",
+      description:
+        "Attach screenshots the trader sent you to a journal trade (id from get_journal or log_trade). " +
+        `Returns a link valid ${UPLOAD_LINK_MINUTES} minutes for that one trade. If you have a code/file ` +
+        "sandbox with the uploaded image files, POST them yourself (curl -F file=@<path> <url>, repeat -F for " +
+        "several); otherwise give the trader the link - opening it lets them paste or drop the images. Match " +
+        "each screenshot to the right trade by its time, prices and direction before attaching; ask if unsure.",
+      inputSchema: { id: z.string().min(1) },
+      annotations: { destructiveHint: false, idempotentHint: false },
+    },
+    async ({ id }) => {
+      const trade = await db.trade.findUnique({ where: { id }, include: { _count: { select: { screenshots: true } } } });
+      if (!trade) return failure(`No trade with id ${id}. Use get_journal to find it.`);
+      const url = `${origin}/api/mentor-upload/${await createUploadToken(id)}`;
+      return text({
+        trade: `${trade.symbol} ${trade.direction} ${nyTime(trade.entryTime)} NY, ${trade.accountName ?? "no account"}`,
+        alreadyAttached: trade._count.screenshots,
+        url,
+        sandbox: `curl -sS -F "file=@/path/to/image.png" "${url}"`,
+        trader: "Open the link, then paste (Ctrl+V), drop, or choose the screenshot.",
       });
     },
   );
