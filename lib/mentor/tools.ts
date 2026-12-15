@@ -449,7 +449,7 @@ export function registerMentorTools(server: McpServer, origin: string) {
         "showing entry, stop and take-profit). Fills the numbers, the plan line, setup and thesis; leaves " +
         "emotions for the trader to add. Exit/outcome are optional - log at entry and use update_trade " +
         "when it closes. Times are New York time by default (their TradingView is set to NY). One trade per account " +
-        "listed. Returns the trade id and an edit link (they attach the screenshot and feelings there). " +
+        "listed. Returns the trade id and an edit link (for their feelings); attach their screenshot with screenshot_upload_link. " +
         "Refuses a likely duplicate unless force is true.",
       inputSchema: {
         symbol: z.string().default("MNQ").describe("Contract, e.g. MNQ, NQ, MES"),
@@ -563,7 +563,7 @@ export function registerMentorTools(server: McpServer, origin: string) {
         outcome: outcome ?? "open (no exit yet)",
         resultR: m.resultR,
         pnl,
-        stillToAdd: "screenshot and emotions (pre/post) - on the edit link",
+        stillToAdd: "emotions (pre/post) on the edit link; attach the screenshot they sent with screenshot_upload_link",
       });
     },
   );
